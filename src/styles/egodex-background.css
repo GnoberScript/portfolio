@@ -97,11 +97,117 @@
 }
 
 .eg-chip {
+  display: block;
   width: 126px;
   height: 126px;
   position: relative;
   transform: rotateX(42deg) rotateY(-27deg) rotateZ(22deg);
   transform-style: preserve-3d;
+}
+
+.eg-chip-trigger {
+  display: block;
+  position: relative;
+  width: 126px;
+  height: 126px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  appearance: none;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-style: preserve-3d;
+}
+
+.eg-chip-trigger:focus-visible {
+  outline: 2px solid #b8ee54;
+  outline-offset: 12px;
+  border-radius: 5px;
+}
+
+.eg-object-chip:has(.eg-chip-trigger),
+.eg-object-chip-small:has(.eg-chip-trigger) {
+  opacity: 1;
+}
+
+.eg-object-chip .eg-chip-trigger {
+  --eg-chip-idle-opacity: 0.2;
+}
+
+.eg-object-chip-small .eg-chip-trigger {
+  --eg-chip-idle-opacity: 0.12;
+}
+
+.eg-chip-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: var(--eg-chip-idle-opacity);
+  transition: opacity 350ms ease;
+}
+
+.eg-chip-trigger:is(:hover, :focus-visible) > .eg-chip-artwork {
+  opacity: 0.45;
+}
+
+.eg-chip-trigger[data-powered="true"] > .eg-chip-artwork {
+  opacity: 0.9;
+}
+
+.eg-chip-trigger
+  :is(.eg-chip-front, .eg-chip-die, .eg-chip-die i, .eg-chip-trace) {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 350ms ease;
+}
+
+.eg-chip-trigger[data-powered="true"] .eg-chip-front {
+  border-color: #b8ee54;
+  box-shadow:
+    inset 0 0 0 7px #50761744,
+    inset 0 0 0 8px #a4df0055,
+    0 0 20px #a4df0033;
+}
+
+.eg-chip-trigger[data-powered="true"] .eg-chip-die {
+  border-color: #dcff91;
+  background-color: #4a7215;
+  box-shadow: 0 0 24px #b3f43388;
+}
+
+.eg-chip-trigger[data-powered="true"] .eg-chip-die i {
+  border-color: #ddff9a;
+  background-color: #b8ee54;
+}
+
+.eg-chip-trigger[data-powered="true"] .eg-chip-trace {
+  background-color: #d7ff85;
+  box-shadow:
+    0 15px #d7ff85,
+    0 30px #d7ff85,
+    0 0 7px #b8ee54;
+}
+
+.eg-chip-trigger[data-powered="true"]
+  :is(.eg-chip-pins-top, .eg-chip-pins-bottom) {
+  background: repeating-linear-gradient(
+    90deg,
+    #b8ee54 0 3px,
+    transparent 3px 13px
+  );
+}
+
+.eg-chip-trigger[data-powered="true"]
+  :is(.eg-chip-pins-left, .eg-chip-pins-right) {
+  background: repeating-linear-gradient(
+    0deg,
+    #b8ee54 0 3px,
+    transparent 3px 13px
+  );
 }
 .eg-chip-face {
   position: absolute;

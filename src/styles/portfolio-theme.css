@@ -1,0 +1,169 @@
+.portfolio-app {
+  isolation: isolate;
+}
+
+.portfolio-app .portfolio-content {
+  z-index: 1;
+}
+
+.portfolio-app.egodex-theme {
+  --fun-accent: #a4df00;
+  --fun-panel: #14200e;
+  --fun-text: #eff9df;
+  --theme-control-border: #415333;
+  --theme-control-bg: #10190e;
+}
+
+.classic-theme {
+  --fun-accent: #60a5fa;
+  --fun-panel: #101e39;
+  --fun-text: #eff6ff;
+  --theme-control-border: #334d77;
+  --theme-control-bg: #0f1b30;
+  --nav-bg: rgba(15, 23, 42, 0.98);
+  --nav-border: #334155;
+  --nav-link-hover: #93c5fd;
+  --nav-gradient-start: #3b82f6;
+  --nav-gradient-end: #2563eb;
+  background: #090b1f;
+  color: #fff;
+}
+
+.classic-background {
+  z-index: 0;
+}
+
+.classic-theme header {
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid #263758;
+}
+
+.classic-theme .resume-button {
+  background: #2563eb;
+  color: #fff;
+  border: 1px solid #3b82f6;
+}
+
+.classic-theme .resume-button:hover {
+  background: #1d4ed8;
+}
+
+.classic-theme :focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 5px;
+}
+
+.header-row {
+  gap: 20px;
+}
+
+.header-brand {
+  flex-shrink: 0;
+}
+
+.header-navigation {
+  margin-left: auto;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.theme-switch {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fun-accent);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.theme-switch:hover {
+  border-color: var(--theme-control-border);
+  background: var(--theme-control-bg);
+}
+
+.header-menu-toggle {
+  padding: 8px;
+  margin-right: -8px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+html:has(.classic-theme) {
+  background: #090b1f;
+  scrollbar-color: #374151 #090b1f;
+}
+
+html:has(.classic-theme)::-webkit-scrollbar-track {
+  background: #090b1f;
+}
+
+html:has(.classic-theme)::-webkit-scrollbar-thumb {
+  background: #374151;
+}
+
+@media (min-width: 1024px) and (max-width: 1150px) {
+  .header-row {
+    gap: 12px;
+  }
+
+  .header-navigation nav {
+    gap: 8px;
+  }
+
+  .header-navigation nav > a {
+    padding-inline: 8px;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-row {
+    gap: 6px;
+  }
+
+  .header-brand {
+    font-size: 16px;
+  }
+
+  .header-controls {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-brand {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.portfolio-app) {
+    scroll-behavior: auto;
+  }
+
+  .portfolio-app *,
+  .portfolio-app *::before,
+  .portfolio-app *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .portfolio-app .mobile-nav .nav-link {
+    opacity: 1;
+    transform: none;
+  }
+}

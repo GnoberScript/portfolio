@@ -1,10 +1,44 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../styles/egodex-background.css";
 
 function Chip() {
-  return (
-    <div className="eg-chip">
-      <div className="eg-chip-face eg-chip-front">
+  const [interactive, setInteractive] = useState(false);
+  const [powered, setPowered] = useState(false);
+  const powerTimer = useRef(null);
+
+  useEffect(() => {
+    const wideScreen = window.matchMedia("(min-width: 1280px)");
+    const resetPower = () => {
+      window.clearTimeout(powerTimer.current);
+      setPowered(false);
+    };
+    const updateScreen = () => {
+      setInteractive(wideScreen.matches);
+      if (!wideScreen.matches) resetPower();
+    };
+    const onVisibilityChange = () => {
+      if (document.hidden) resetPower();
+    };
+
+    updateScreen();
+    wideScreen.addEventListener("change", updateScreen);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.clearTimeout(powerTimer.current);
+      wideScreen.removeEventListener("change", updateScreen);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, []);
+
+  const lightCircuits = () => {
+    window.clearTimeout(powerTimer.current);
+    setPowered(true);
+    powerTimer.current = window.setTimeout(() => setPowered(false), 1600);
+  };
+
+  const artwork = (
+    <span className="eg-chip" aria-hidden="true">
+      <span className="eg-chip-face eg-chip-front">
         <span className="eg-chip-die">
           <i />
           <i />
@@ -13,15 +47,32 @@ function Chip() {
         </span>
         <span className="eg-chip-trace eg-chip-trace-one" />
         <span className="eg-chip-trace eg-chip-trace-two" />
-      </div>
-      <div className="eg-chip-face eg-chip-back" />
-      <div className="eg-chip-face eg-chip-edge-right" />
-      <div className="eg-chip-face eg-chip-edge-bottom" />
+      </span>
+      <span className="eg-chip-face eg-chip-back" />
+      <span className="eg-chip-face eg-chip-edge-right" />
+      <span className="eg-chip-face eg-chip-edge-bottom" />
       <span className="eg-chip-pins eg-chip-pins-top" />
       <span className="eg-chip-pins eg-chip-pins-bottom" />
       <span className="eg-chip-pins eg-chip-pins-left" />
       <span className="eg-chip-pins eg-chip-pins-right" />
-    </div>
+    </span>
+  );
+
+  if (!interactive) return artwork;
+
+  return (
+    <button
+      className="eg-chip-trigger"
+      type="button"
+      aria-label="Light up microchip circuits"
+      title="Light up microchip circuits"
+      data-powered={powered}
+      onClick={lightCircuits}
+    >
+      <span className="eg-chip-artwork" aria-hidden="true">
+        {artwork}
+      </span>
+    </button>
   );
 }
 
@@ -164,20 +215,20 @@ export default function EgodexBackground() {
   }, []);
 
   return (
-    <div className="eg-bg" ref={sceneRef} aria-hidden="true">
-      <div className="eg-bg-ambient" />
-      <div className="eg-bg-bokeh" ref={glowRef} />
+    <div className="eg-bg" ref={sceneRef}>
+      <div className="eg-bg-ambient" aria-hidden="true" />
+      <div className="eg-bg-bokeh" ref={glowRef} aria-hidden="true" />
       <div className="eg-object eg-object-chip">
         <div className="eg-object-float">
           <Chip />
         </div>
       </div>
-      <div className="eg-object eg-object-computer">
+      <div className="eg-object eg-object-computer" aria-hidden="true">
         <div className="eg-object-float">
           <Computer />
         </div>
       </div>
-      <div className="eg-object eg-object-neural">
+      <div className="eg-object eg-object-neural" aria-hidden="true">
         <div className="eg-object-float">
           <NeuralCore />
         </div>
@@ -187,7 +238,7 @@ export default function EgodexBackground() {
           <Chip />
         </div>
       </div>
-      <div className="eg-object eg-object-cube">
+      <div className="eg-object eg-object-cube" aria-hidden="true">
         <div className="eg-object-float">
           <div className="eg-data-cube">
             <span />

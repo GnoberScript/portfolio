@@ -40,4 +40,10 @@ Version 1 is retained at `public/resume.html` and `public/Benjamin-Rebong-Resume
 - Theme: `src/styles/egodex-theme.css`
 - Background objects and cursor effect: `src/components/EgodexBackground.jsx` and `src/styles/egodex-background.css`
 
+The header's **robot icon** toggles between the original blue design and the green EgoDex design. The browser remembers the selected theme locally.
+
+Type **gnober** outside text fields to reveal a small chip robot briefly. The shortcut ignores editable fields, modifier-key shortcuts, and incomplete sequences left idle for more than 1.6 seconds.
+
+In the green theme, on desktop viewports at least 1280px wide, click either background microchip or focus it and press Enter/Space to light its circuits briefly. Repeated activation extends the effect. Smaller viewports keep the chips decorative so they do not compete with foreground content.
+
 The background reduces motion on mobile and respects the operating system's reduced-motion setting. Vite excludes PDFs from file watching to avoid Windows file-lock errors; restart the dev server after adding a new PDF filename.

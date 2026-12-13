@@ -2,7 +2,10 @@ import "../styles/background.css";
 
 export default function Background() {
   return (
-    <div className="fixed inset-0 -z-1">
+    <div
+      className="classic-background fixed inset-0 pointer-events-none"
+      aria-hidden="true"
+    >
       <div className="absolute inset-0 bg-pattern opacity-30" />
       <div className="absolute inset-0 bg-gradient" />
       <div className="absolute inset-0">

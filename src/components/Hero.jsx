@@ -1,5 +1,6 @@
 import { TypeAnimation } from "react-type-animation";
 import profile from "../assets/profile.png";
+import { FiDownload, FiGithub, FiLinkedin } from "react-icons/fi";
 
 const Hero = () => {
   return (
@@ -27,11 +28,15 @@ const Hero = () => {
           <div className="text-center md:text-left text-[28px] sm:text-[32px] md:text-[36px] font-preahvihear">
             <TypeAnimation
               sequence={[
+                "a Quality Specialist",
+                1000,
+                "an AI Developer",
+                1000,
+                "a Data Annotator",
+                1000,
                 "a Software Engineer",
                 1000,
                 "a UI/UX Designer",
-                1000,
-                "a Frontend Developer",
                 1000,
               ]}
               wrapper="span"
@@ -43,9 +48,17 @@ const Hero = () => {
 
         <div className="text-[14px] space-y-4 max-w-lg text-center md:text-justify">
           <p>
-            A full stack engineer with strong proficiency in frontend
-            development. I make meaningful and efficient web applications that
-            provide great services.
+            I work at HCLTech on the NVIDIA account as a Data Annotator, Quality
+            Specialist, and AI Developer. I support robotics data collection and
+            autonomous vehicle training, manage individual quality scores, and
+            guide team members on task requirements.
+          </p>
+          <p>
+            I developed <strong>Gear Manager in Python</strong> to remotely
+            inspect collection files across{" "}
+            <strong>more than 60 office Ubuntu laptops</strong> for duplicate
+            and potentially fraudulent files. My background also includes full
+            stack web development.
           </p>
           <p>
             During my time in college, I had the opportunity to lead my batch in
@@ -53,6 +66,31 @@ const Hero = () => {
             website, a project that I'm proud of, and that reflects my
             commitment in using technology to make a positive impact.
           </p>
+        </div>
+        <div className="hero-links mt-6 flex flex-wrap items-center justify-center md:justify-start gap-4">
+          <a
+            className="resume-button inline-flex items-center justify-center gap-2 rounded-md bg-blue-900/40 px-4 py-3 text-sm font-semibold"
+            href="/Benjamin-Rebong-Resume-V2.pdf"
+            download
+          >
+            <FiDownload aria-hidden="true" /> Download resume
+          </a>
+          <a
+            className="hero-social inline-flex items-center gap-2 text-sm text-gray-300 py-3"
+            href="https://www.linkedin.com/in/benjamin-rebong-15a5b12a2/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FiLinkedin aria-hidden="true" /> LinkedIn
+          </a>
+          <a
+            className="hero-social inline-flex items-center gap-2 text-sm text-gray-300 py-3"
+            href="https://github.com/GnoberScript"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FiGithub aria-hidden="true" /> GitHub
+          </a>
         </div>
       </div>
     </div>

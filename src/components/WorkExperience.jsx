@@ -3,12 +3,70 @@ import React from "react";
 const WorkExperience = () => {
   const experiences = [
     {
-      title: "AMA-Computer College's Website",
-      company: "AMA-Computer College",
-      role: "Lead Developer",
-      duration: "2023 - Present",
+      title: "NVIDIA",
+      projectLabel: "Account",
+      company: "HCLTech",
+      role: "Data Annotator, Quality Specialist, AI Developer",
+      duration: "March 11, 2026 - Present",
       description:
-        "Lead the development of the school's official website using modern web technologies and best practices.",
+        "Robotics data collection, autonomous vehicle training support, and quality management for the NVIDIA account.",
+      technologies: [
+        "Python",
+        "Node.js",
+        "Ubuntu/Linux",
+        "Google Sheets",
+        "Google Apps Script",
+      ],
+      achievementHeading: "Quality & AI Data",
+      highlight: {
+        title: "Gear Manager · 60+ Ubuntu laptops",
+        description:
+          "Built a Python tool to remotely inspect robotics collection files for duplicates and potential fraud across more than 60 office Ubuntu laptops.",
+      },
+      achievements: [
+        "Manage individual quality scores and guide team members on task requirements",
+        "Recorded Long Horizon and UMI robotics data using motion trackers and grippers for later robot training",
+        "Support Alpamayo training involving traffic laws, road etiquette, and driving behavior",
+        "Compare AM/PM tasks and versions, reconcile counts, and preserve feedback notes",
+      ],
+      details: [
+        {
+          title: "AM/PM audit workflow",
+          description:
+            "Map task numbers between shifts, remove duplicate counts, exclude entries marked Exceeded, and update feedback without losing existing notes. Use spreadsheet highlighting to make results easier to review.",
+        },
+        {
+          title: "QualiTrack–UMI — planning & requirements",
+          description:
+            "Planned centralized audit submissions and dashboards with design targets of approximately 10 concurrent Quality Specialists and thousands of records. Considered browser access through a local server and explored Python, CSV, JSON, and SQLite options.",
+        },
+        {
+          title: "iPhone custody system — requirements & design",
+          description:
+            "Defined a QR-based system for paired office iPhones, with Admin, Team Lead, and Agent access; assignment, return, swap, and device-status records; and mobile and desktop dashboard requirements.",
+        },
+      ],
+    },
+    {
+      title: "Integrated Brokerage System",
+      company: "Asian Business Solutions Inc.",
+      role: "Quality Assurance / Frontend Developer - Freelance (Project Based)",
+      duration: "January 2025 - August 2025",
+      description:
+        "Designed and developed responsive, user-friendly web pages for an Integrated Brokerage System supporting insurance brokerage operations.",
+      technologies: ["Quality Assurance", "Frontend Development", "UI/UX"],
+      achievements: [
+        "Developed responsive web pages to support efficient insurance brokerage operations",
+        "Collaborated with cross-functional teams to improve UI/UX, navigation, and client engagement",
+      ],
+    },
+    {
+      title: "AMA-Computer College's Website",
+      company: "AMA Computer College",
+      role: "Lead Developer",
+      duration: "Started 2023 - Completed",
+      description:
+        "Led the development of the school's official website using modern web technologies and best practices.",
       technologies: ["React", "JavaScript", "TailwindCSS", "HTML"],
       achievements: [
         "Created a user-friendly front page for school inquiries",
@@ -18,9 +76,9 @@ const WorkExperience = () => {
     },
     {
       title: "Applicant Tracking System",
-      company: "GlobalTek BPO Inc.",
-      role: "Lead Developer",
-      duration: "2024 - Present",
+      company: "GlobalTek Inc.",
+      role: "Software Engineer - Internship, Lead",
+      duration: "September 2024 - January 2025",
       description:
         "Serves as a helping tool for the HR, hiring manager, and recruiter.",
       technologies: [
@@ -35,20 +93,33 @@ const WorkExperience = () => {
         "Developed HR management interface",
         "Implemented applicant tracking functionality",
         "Created a user-friendly hiring process workflow",
+        "Contributed to website and full stack development and led interns on the project",
+      ],
+    },
+
+    {
+      title: "Brand Asia Awards Website",
+      company: "Brand Asia Awards",
+      role: "Web Developer",
+      duration: "April 2022 - February 2024",
+      description:
+        "A static website providing information about Brand Asia Awards.",
+      technologies: ["Static Websites", "Frontend Development"],
+      achievements: [
+        "Developed a static frontend website for people seeking information about the awards company",
       ],
     },
     {
       title: "Little Law, P.A. Website",
-      company: "Little Law, P.A.",
-      role: "Lead Developer",
-      duration: "2022 - 2023",
+      company: "Pineapple Staffing",
+      role: "Web Developer",
+      duration: "October 2021 - April 2022",
       description:
-        "Serves as a helping tool for the attorney and their clients. Offers communication and quick access to critical legal services.",
+        "Developed the Little Law, P.A. website through Pineapple Staffing, helping visitors find information and book appointments with a lawyer.",
       technologies: ["React", "Node.js", "JavaScript", "CSS"],
       achievements: [
-        "Streamlined attorney-client communication",
-        "Enabled quick access to legal services",
-        "Boosted client acquisition for attorneys",
+        "Developed the law agency's website for visitors seeking legal information",
+        "Supported appointment booking with a lawyer",
       ],
     },
   ];
@@ -76,25 +147,37 @@ const WorkExperience = () => {
             >
               <div className="p-4 sm:p-5 md:p-6 rounded-2xl glass-effect">
                 <div className="flex flex-col md:flex-row justify-between mb-4">
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h3 className="text-xl sm:text-2xl font-bold text-white mb-1 sm:mb-2 text-center md:text-left">
-                      {exp.title}
+                      {exp.company}
                     </h3>
                     <p className="text-blue-400 font-medium text-center md:text-left">
                       {exp.role}
                     </p>
-                    <p className="text-gray-400 text-sm text-center md:text-left">
-                      {exp.company}
-                    </p>{" "}
                   </div>
-                  <span className="text-gray-400 mt-2 md:mt-0 text-center md:text-right">
+                  <span className="text-gray-400 mt-2 md:mt-0 md:ml-4 md:shrink-0 text-center md:text-right">
                     {exp.duration}
                   </span>
                 </div>
 
+                <p className="text-gray-400 text-sm mb-4 text-center md:text-left">
+                  {exp.projectLabel || "Project"}: {exp.title}
+                </p>
+
                 <p className="text-gray-300 mb-4 text-center md:text-left text-sm sm:text-base">
                   {exp.description}
                 </p>
+
+                {exp.highlight && (
+                  <div className="experience-highlight mb-5 border-l-2 border-blue-400 bg-blue-900/20 p-4 text-left">
+                    <h4 className="text-lg font-semibold text-blue-300 mb-2">
+                      {exp.highlight.title}
+                    </h4>
+                    <p className="text-sm sm:text-base text-gray-300">
+                      {exp.highlight.description}
+                    </p>
+                  </div>
+                )}
 
                 <div className="flex flex-wrap gap-2 mb-4 justify-center md:justify-start">
                   {exp.technologies.map((tech, i) => (
@@ -107,6 +190,11 @@ const WorkExperience = () => {
                   ))}
                 </div>
 
+                {exp.achievementHeading && (
+                  <h4 className="text-xl font-medium mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+                    {exp.achievementHeading}
+                  </h4>
+                )}
                 <ul className="list-disc list-inside text-gray-300 space-y-1 text-sm sm:text-base text-center md:text-left">
                   {exp.achievements.map((achievement, i) => (
                     <li key={i} className="hover:text-blue-400 smooth-hover">
@@ -114,6 +202,25 @@ const WorkExperience = () => {
                     </li>
                   ))}
                 </ul>
+                {exp.details && (
+                  <details className="experience-details mt-5 border-t border-gray-700 pt-4">
+                    <summary className="cursor-pointer text-blue-400 text-sm sm:text-base font-medium">
+                      Workflow details & planned systems
+                    </summary>
+                    <div className="mt-4 space-y-4 text-left">
+                      {exp.details.map((detail) => (
+                        <div key={detail.title}>
+                          <h4 className="text-white font-medium mb-2 text-sm sm:text-base">
+                            {detail.title}
+                          </h4>
+                          <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            {detail.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                )}
               </div>
             </div>
           ))}

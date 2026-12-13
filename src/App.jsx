@@ -1,5 +1,6 @@
 import "./styles.css";
-import Background from "./components/Background";
+import EgodexBackground from "./components/EgodexBackground";
+import "./styles/egodex-theme.css";
 import Header from "./components/Header";
 import WorkExperience from "./components/WorkExperience";
 import TechStack from "./components/TechStack";
@@ -10,9 +11,9 @@ import Hero from "./components/Hero";
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#090B1F] text-white relative overflow-hidden">
-      <Background />
-      <div className="relative mx-auto max-w-4xl px-4 sm:px-6 md:px-8 py-8 sm:py-10 md:py-14">
+    <div className="egodex-theme min-h-screen text-white relative overflow-hidden">
+      <EgodexBackground />
+      <div className="portfolio-content relative mx-auto max-w-4xl px-4 sm:px-6 md:px-8 py-8 sm:py-10 md:py-14">
         <Header />
         <div id="about">
           <Hero />
@@ -29,10 +30,12 @@ function App() {
           </div>
         </div>
         <div className="mt-14">
-          <Projects />
+          <div id="certificates">
+            <Projects />
+          </div>
         </div>
         <div className="mt-14">
-          <div id="certificates">
+          <div id="contact">
             <Contact />
           </div>
         </div>

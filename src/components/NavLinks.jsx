@@ -52,7 +52,7 @@ const NavLinks = ({ isMobile, onLinkClick }) => {
         className="nav-link text-blue-200 dark:text-gray-300"
         style={isMobile ? { "--nav-index": "2" } : undefined}
       >
-        Tech Stack
+        Skills & Tools
       </a>
 
       <a
@@ -62,7 +62,7 @@ const NavLinks = ({ isMobile, onLinkClick }) => {
           onLinkClick && onLinkClick();
         }}
         className="nav-link text-blue-200 dark:text-gray-300"
-        style={isMobile ? { "--nav-index": "4" } : undefined}
+        style={isMobile ? { "--nav-index": "3" } : undefined}
       >
         Certifications
       </a>

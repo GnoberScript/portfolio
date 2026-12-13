@@ -1,0 +1,230 @@
+.egodex-theme {
+  --eg-accent: #a4df00;
+  --eg-accent-bright: #b6f024;
+  --eg-panel: rgba(14, 20, 15, 0.93);
+  --eg-border: #35422e;
+  --nav-bg: rgba(12, 18, 13, 0.98);
+  --nav-border: #3c4a30;
+  --nav-link-hover: #a4df00;
+  --nav-gradient-start: #a4df00;
+  --nav-gradient-end: #547d16;
+  --nav-shadow: rgba(0, 0, 0, 0.3);
+  isolation: isolate;
+  background: #080d09;
+  color: #f1f4ed;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.egodex-theme .portfolio-content {
+  z-index: 1;
+}
+
+.egodex-theme .font-preahvihear {
+  font-family: inherit;
+}
+
+.egodex-theme h2 {
+  font-weight: 600;
+}
+
+.egodex-theme header {
+  background: rgba(9, 14, 10, 0.95);
+  border-bottom: 1px solid #2b3725;
+  box-shadow: 0 4px 25px #0003;
+  backdrop-filter: blur(14px);
+}
+
+.egodex-theme .nav-link {
+  color: #c6cebd;
+  border-radius: 4px;
+}
+
+.egodex-theme .nav-link:hover {
+  color: var(--eg-accent-bright);
+  text-shadow: none;
+}
+
+.egodex-theme .nav-link::before {
+  background: var(--eg-accent);
+}
+
+.egodex-theme .mobile-nav {
+  background: #0e160f;
+  border-color: #3e512c;
+  border-radius: 6px;
+}
+
+.egodex-theme .mobile-nav .nav-link {
+  background: #18230f;
+}
+
+.egodex-theme
+  :is(.text-blue-200, .text-blue-300, .text-blue-400, .text-blue-500) {
+  color: var(--eg-accent);
+}
+
+.egodex-theme [class~="hover:text-blue-400"]:hover,
+.egodex-theme [class~="hover:text-blue-600"]:hover {
+  color: var(--eg-accent-bright);
+}
+
+.egodex-theme .gradient-text,
+.egodex-theme .bg-clip-text {
+  background: none;
+  color: var(--eg-accent);
+  -webkit-text-fill-color: var(--eg-accent);
+}
+
+.egodex-theme .text-gray-300 {
+  color: #cbd2c6;
+}
+
+.egodex-theme .text-gray-400 {
+  color: #9fae95;
+}
+
+.egodex-theme .animated-border {
+  padding: 0;
+  border: 1px solid var(--eg-border);
+  border-top: 3px solid #608e16;
+  border-radius: 6px;
+  background: var(--eg-panel);
+  animation: none;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.egodex-theme .animated-border:hover {
+  border-color: #749a36;
+  border-top-color: var(--eg-accent);
+}
+
+.egodex-theme .animated-border > div {
+  margin: 0;
+  border-radius: inherit;
+  background: var(--eg-panel);
+}
+
+.egodex-theme .glass-effect {
+  background: var(--eg-panel);
+  backdrop-filter: none;
+}
+
+.egodex-theme .experience-highlight {
+  border-color: var(--eg-accent);
+  background: #1a2611;
+}
+
+.egodex-theme .experience-highlight h4 {
+  color: #d0efa0;
+}
+
+.egodex-theme .experience-highlight p {
+  line-height: 1.7;
+}
+
+.egodex-theme .experience-details {
+  border-color: #35422e;
+}
+
+.egodex-theme .experience-details summary {
+  padding-block: 4px;
+}
+
+.egodex-theme .hero-links .resume-button {
+  color: #0b1205;
+  background: var(--eg-accent);
+  border-color: var(--eg-accent);
+}
+
+.egodex-theme .hero-links .resume-button:hover {
+  color: #0b1205;
+  background: var(--eg-accent-bright);
+  border-color: var(--eg-accent-bright);
+}
+
+.egodex-theme .hero-social:hover {
+  color: var(--eg-accent-bright);
+}
+
+.egodex-theme .hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.egodex-theme [class~="bg-blue-900/40"] {
+  color: #c5e68a;
+  background: #1b2a11;
+  border: 1px solid #41562c;
+  border-radius: 4px;
+}
+
+.egodex-theme [class~="hover:bg-blue-800/40"]:hover,
+.egodex-theme [class~="active:bg-blue-700/40"]:active {
+  background: #2b3c1b;
+  border-color: #83af3b;
+}
+
+.egodex-theme #about .bg-gradient-to-r {
+  background: linear-gradient(135deg, #a4df00, #31451d);
+  opacity: 0.55;
+}
+
+.egodex-theme #about img {
+  border-radius: 8px;
+  border: 1px solid #455632;
+}
+
+.egodex-theme :is(#experience, #contact) .blur-3xl {
+  background: #476513;
+  opacity: 0.12;
+}
+
+.egodex-theme #contact a.bg-gradient-to-r {
+  background: var(--eg-accent);
+  color: #0c1308;
+  border-radius: 4px;
+  padding: 6px 10px;
+  box-shadow: none;
+}
+
+.egodex-theme #contact a.bg-gradient-to-r:hover {
+  background: var(--eg-accent-bright);
+}
+
+.egodex-theme footer {
+  border-color: #35422e;
+}
+
+.egodex-theme :focus-visible {
+  outline: 2px solid var(--eg-accent);
+  outline-offset: 5px;
+}
+
+.egodex-theme ::selection {
+  background: #a4df00;
+  color: #0c1308;
+}
+
+html:has(.egodex-theme) {
+  background: #080d09;
+  scrollbar-color: #516c33 #080d09;
+}
+
+html:has(.egodex-theme)::-webkit-scrollbar-track {
+  background: #080d09;
+}
+
+html:has(.egodex-theme)::-webkit-scrollbar-thumb {
+  background: #516c33;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egodex-theme *,
+  .egodex-theme *::before,
+  .egodex-theme *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

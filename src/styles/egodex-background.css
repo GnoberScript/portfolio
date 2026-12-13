@@ -1,0 +1,492 @@
+.eg-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  perspective: 1100px;
+  --eg-object-line: #669221;
+}
+
+.eg-bg-ambient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 0 7%, #83b9000b, transparent 43%),
+    radial-gradient(ellipse at 100% 68%, #83b90009, transparent 42%);
+}
+
+.eg-bg-bokeh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    #9be00014 0%,
+    #7ab9000d 21%,
+    #7ab90004 45%,
+    transparent 66%
+  );
+  transition: opacity 500ms ease;
+  will-change: transform;
+}
+
+.eg-bg--cursor-visible .eg-bg-bokeh {
+  opacity: 1;
+}
+.eg-object {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.eg-object-float {
+  transform-style: preserve-3d;
+  animation: eg-hardware-float 26s ease-in-out infinite;
+}
+.eg-object-chip {
+  right: 5%;
+  top: 14%;
+  width: 140px;
+  height: 140px;
+  opacity: 0.2;
+}
+.eg-object-computer {
+  left: 1.5%;
+  top: 39%;
+  width: 180px;
+  height: 180px;
+  opacity: 0.16;
+}
+.eg-object-computer .eg-object-float {
+  animation-delay: -6s;
+  animation-duration: 30s;
+}
+.eg-object-neural {
+  right: 1%;
+  top: 55%;
+  width: 200px;
+  height: 200px;
+  opacity: 0.17;
+}
+.eg-object-neural .eg-object-float {
+  animation-delay: -10s;
+  animation-duration: 34s;
+}
+.eg-object-chip-small {
+  left: 7%;
+  top: 82%;
+  width: 110px;
+  height: 110px;
+  opacity: 0.12;
+  transform: scale(0.7) rotate(30deg);
+}
+.eg-object-chip-small .eg-object-float {
+  animation-delay: -14s;
+}
+.eg-object-cube {
+  right: 15%;
+  top: 87%;
+  width: 75px;
+  height: 75px;
+  opacity: 0.12;
+}
+.eg-object-cube .eg-object-float {
+  animation-delay: -8s;
+}
+
+.eg-chip {
+  width: 126px;
+  height: 126px;
+  position: relative;
+  transform: rotateX(42deg) rotateY(-27deg) rotateZ(22deg);
+  transform-style: preserve-3d;
+}
+.eg-chip-face {
+  position: absolute;
+  border: 1px solid var(--eg-object-line);
+}
+.eg-chip-front {
+  inset: 0;
+  background: #141e0d;
+  transform: translateZ(11px);
+  box-shadow:
+    inset 0 0 0 7px #1e2b1266,
+    inset 0 0 0 8px #5d7a2438;
+}
+.eg-chip-back {
+  inset: 0;
+  background: #0c1208;
+}
+.eg-chip-edge-right {
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 126px;
+  background: #263c0a;
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+.eg-chip-edge-bottom {
+  bottom: 0;
+  left: 0;
+  height: 11px;
+  width: 126px;
+  background: #314b0d;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+}
+.eg-chip-die {
+  position: absolute;
+  inset: 31px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid #93c83a;
+  background: #21370d;
+  box-shadow: 0 0 18px #a0df0020;
+}
+.eg-chip-die i {
+  background: #72a52466;
+  border: 1px solid #93c83a33;
+}
+.eg-chip-trace {
+  position: absolute;
+  width: 18px;
+  height: 1px;
+  background: #7fb231;
+  left: 11px;
+  top: 48px;
+  box-shadow:
+    0 15px #7fb231,
+    0 30px #7fb231;
+}
+.eg-chip-trace-two {
+  left: auto;
+  right: 11px;
+}
+.eg-chip-pins {
+  position: absolute;
+  display: block;
+  transform: translateZ(4px);
+}
+.eg-chip-pins-top,
+.eg-chip-pins-bottom {
+  left: 9px;
+  right: 9px;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    #6b8c33 0 3px,
+    transparent 3px 13px
+  );
+}
+.eg-chip-pins-top {
+  top: -12px;
+}
+.eg-chip-pins-bottom {
+  bottom: -12px;
+}
+.eg-chip-pins-left,
+.eg-chip-pins-right {
+  top: 9px;
+  bottom: 9px;
+  width: 12px;
+  background: repeating-linear-gradient(
+    0deg,
+    #6b8c33 0 3px,
+    transparent 3px 13px
+  );
+}
+.eg-chip-pins-left {
+  left: -12px;
+}
+.eg-chip-pins-right {
+  right: -12px;
+}
+
+.eg-computer {
+  width: 160px;
+  height: 170px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(10deg) rotateY(28deg) rotateZ(-9deg);
+}
+.eg-monitor {
+  position: absolute;
+  width: 154px;
+  height: 103px;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+}
+.eg-monitor-screen {
+  position: absolute;
+  inset: 0;
+  border: 6px solid #29341d;
+  border-bottom-width: 11px;
+  border-radius: 3px;
+  outline: 1px solid #6e8e3b;
+  background: #0c1709;
+  transform: translateZ(9px);
+  box-shadow: inset 0 0 18px #7db10012;
+}
+.eg-monitor-side {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 103px;
+  background: #19250f;
+  border: 1px solid #638035;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+.eg-monitor-bottom {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 154px;
+  height: 9px;
+  background: #344b1c;
+  border: 1px solid #638035;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+}
+.eg-monitor-neck {
+  position: absolute;
+  width: 13px;
+  height: 27px;
+  background: #2b3b1c;
+  border-inline: 1px solid #688b35;
+  left: 70px;
+  top: 103px;
+}
+.eg-monitor-foot {
+  position: absolute;
+  top: 124px;
+  left: 44px;
+  width: 66px;
+  height: 25px;
+  background: #26391a;
+  border: 1px solid #6e8e3b;
+  transform: rotateX(65deg);
+}
+.eg-monitor-window {
+  height: 11px;
+  border-bottom: 1px solid #6e8e3b77;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 4px;
+}
+.eg-monitor-window span {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #80b62e;
+}
+.eg-monitor-graph {
+  display: flex;
+  align-items: end;
+  gap: 7px;
+  padding: 12px 17px 8px;
+  height: 65px;
+}
+.eg-monitor-graph i {
+  width: 9px;
+  height: 16px;
+  background: #69a71755;
+  border-top: 1px solid #8bc535;
+}
+.eg-monitor-graph i:nth-child(2) {
+  height: 25px;
+}
+.eg-monitor-graph i:nth-child(3) {
+  height: 20px;
+}
+.eg-monitor-graph i:nth-child(4) {
+  height: 36px;
+}
+.eg-monitor-graph i:nth-child(5) {
+  height: 29px;
+}
+.eg-monitor-graph i:nth-child(6) {
+  height: 43px;
+}
+.eg-keyboard {
+  position: absolute;
+  width: 151px;
+  height: 42px;
+  left: 3px;
+  top: 143px;
+  background: #1d2b12;
+  border: 1px solid #698d35;
+  transform: rotateX(60deg) translateZ(9px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  box-shadow: 0 4px 0 #1b250f;
+}
+.eg-keyboard span {
+  flex: 1;
+  background: repeating-linear-gradient(
+    90deg,
+    #718b3b66 0 7px,
+    transparent 7px 10px
+  );
+}
+.eg-keyboard span:last-child {
+  width: 55%;
+  align-self: center;
+  background: #718b3b66;
+}
+
+.eg-neural {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transform-style: preserve-3d;
+  transform: rotateX(-13deg) rotateY(-18deg);
+}
+.eg-neural-ring {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #739d36;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+.eg-neural-ring-one {
+  transform: rotateY(66deg);
+}
+.eg-neural-ring-two {
+  transform: rotateX(68deg) rotateY(25deg);
+}
+.eg-neural-ring-three {
+  transform: rotateX(-38deg) rotateY(-42deg);
+}
+.eg-neural-network {
+  position: absolute;
+  inset: 0;
+  width: 200px;
+  height: 200px;
+  transform: translateZ(8px);
+}
+.eg-neural-network path {
+  stroke: #719d37;
+  stroke-width: 1;
+}
+.eg-neural-network circle {
+  fill: #9bd338;
+  stroke: #c5ff67;
+  stroke-width: 0.6;
+}
+.eg-neural-core {
+  position: absolute;
+  left: 81px;
+  top: 79px;
+  width: 39px;
+  height: 39px;
+  background: #20340d;
+  border: 1px solid #91c736;
+  color: #b0e44d;
+  font:
+    600 13px/37px ui-monospace,
+    monospace;
+  text-align: center;
+  transform: translateZ(25px);
+  box-shadow: 0 0 22px #8ac30022;
+}
+.eg-data-cube {
+  position: relative;
+  width: 65px;
+  height: 65px;
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(35deg) rotateZ(7deg);
+}
+.eg-data-cube span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #7da42e;
+  background: #24420944;
+  box-shadow: inset 0 0 0 8px #7da42e11;
+}
+.eg-data-cube span:nth-child(1) {
+  transform: translateZ(32px);
+}
+.eg-data-cube span:nth-child(2) {
+  transform: rotateY(90deg) translateZ(32px);
+}
+.eg-data-cube span:nth-child(3) {
+  transform: rotateX(90deg) translateZ(32px);
+}
+
+@keyframes eg-hardware-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateZ(-1deg);
+  }
+  50% {
+    transform: translate3d(3px, -10px, 0) rotateZ(1deg);
+  }
+}
+.eg-bg--paused .eg-object-float {
+  animation-play-state: paused;
+}
+
+@media (max-width: 1200px) {
+  .eg-object-chip {
+    right: -25px;
+    opacity: 0.16;
+  }
+  .eg-object-computer {
+    left: -45px;
+    opacity: 0.12;
+  }
+  .eg-object-neural {
+    right: -65px;
+    opacity: 0.13;
+  }
+}
+@media (max-width: 700px) {
+  .eg-object-float {
+    animation: none;
+  }
+  .eg-bg-bokeh {
+    display: none;
+  }
+  .eg-object-computer,
+  .eg-object-chip-small,
+  .eg-object-cube {
+    display: none;
+  }
+  .eg-object-chip {
+    right: -42px;
+    top: 17%;
+    transform: scale(0.7);
+    opacity: 0.09;
+  }
+  .eg-object-neural {
+    right: auto;
+    left: -95px;
+    top: 69%;
+    transform: scale(0.72);
+    opacity: 0.07;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .eg-bg-bokeh {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eg-bg-bokeh {
+    display: none;
+  }
+  .eg-object-float {
+    animation: none;
+  }
+}

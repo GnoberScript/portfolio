@@ -1,0 +1,657 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171717" />
+    <meta
+      name="description"
+      content="Resume of Benjamin Joshua N. Rebong, Quality Specialist, Data Annotator, and AI Developer at HCLTech on the NVIDIA account."
+    />
+    <title>Benjamin Joshua N. Rebong — Resume</title>
+    <style>
+      :root {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #151515;
+        background: #e7e7e7;
+        font-size: 16px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid #333;
+        outline-offset: 4px;
+      }
+      .toolbar {
+        width: min(210mm, 100%);
+        margin: 0 auto;
+        padding: 18px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .toolbar button {
+        color: #fff;
+        background: #191919;
+        border: 0;
+        padding: 11px 15px;
+        font: inherit;
+        cursor: pointer;
+      }
+      main {
+        width: min(210mm, 100%);
+        margin: 0 auto 30px;
+      }
+      .page {
+        padding: 12mm;
+        min-height: 297mm;
+        background: #fff;
+      }
+      .page + .page {
+        margin-top: 24px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1 {
+        font-size: 24px;
+        line-height: 1.15;
+        letter-spacing: 0.6px;
+        margin-bottom: 7px;
+        font-weight: 800;
+      }
+      .resume-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 145px;
+        gap: 24px;
+        margin-bottom: 14px;
+      }
+      .headline {
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1.4;
+        margin-bottom: 5px;
+      }
+      .degree {
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+      .location {
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+      .contact-lines {
+        font-size: 12px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      .contact-lines p {
+        margin: 0;
+        font-size: inherit;
+        line-height: inherit;
+      }
+      .contact-lines a {
+        text-decoration: none;
+      }
+      .contact-lines a:hover {
+        text-decoration: underline;
+      }
+      .portrait {
+        width: 145px;
+        height: 158px;
+        object-fit: cover;
+        object-position: center 38%;
+      }
+      .summary {
+        margin-bottom: 16px;
+      }
+      .summary h2 {
+        text-transform: none;
+        border-bottom: 0;
+        padding-bottom: 0;
+        margin-bottom: 7px;
+      }
+      .summary p {
+        margin: 0;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: 30% minmax(0, 1fr);
+        gap: 25px;
+        align-items: start;
+      }
+      .sidebar {
+        background: #d5d5d5;
+        padding: 15px 13px;
+      }
+      .sidebar section + section {
+        margin-top: 23px;
+      }
+      h2 {
+        font-size: 15px;
+        line-height: 1.25;
+        text-transform: uppercase;
+        font-weight: 800;
+        border-bottom: 1px solid #333;
+        padding-bottom: 5px;
+        margin-bottom: 12px;
+      }
+      h3 {
+        font-size: 14px;
+        line-height: 1.3;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      p,
+      li {
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      p {
+        margin-bottom: 9px;
+      }
+      .skill + .skill {
+        margin-top: 9px;
+      }
+      .skill strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 12px;
+      }
+      .skill p {
+        margin-bottom: 0;
+      }
+      .experience article + article {
+        margin-top: 22px;
+      }
+      .role {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .date {
+        color: #414141;
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+      .project-label {
+        font-size: 11px;
+        color: #414141;
+        margin-bottom: 6px;
+      }
+      ul {
+        margin: 7px 0 0;
+        padding-left: 15px;
+      }
+      li {
+        margin-bottom: 6px;
+        padding-left: 1px;
+      }
+      .continuation {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding-bottom: 9px;
+        border-bottom: 1px solid #bbb;
+        margin-bottom: 18px;
+        font-size: 11px;
+      }
+      .continuation strong {
+        font-size: 12px;
+      }
+      .right-column > section + section {
+        margin-top: 23px;
+      }
+      .compact-project + .compact-project {
+        margin-top: 15px;
+      }
+      .compact-project h3 {
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+      .compact-project p:last-child {
+        margin-bottom: 0;
+      }
+      .education p {
+        margin-bottom: 6px;
+      }
+      .education .school {
+        font-weight: 700;
+      }
+      .education .degree {
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .education ul {
+        margin-top: 9px;
+      }
+      .planning article + article {
+        margin-top: 12px;
+      }
+      .planning h3 {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      .planning p {
+        margin-bottom: 0;
+      }
+      .cert-list {
+        padding-left: 15px;
+        margin-top: 0;
+      }
+      .cert-list li {
+        font-size: 11px;
+        line-height: 1.35;
+        margin-bottom: 3px;
+      }
+      .cert-link {
+        font-size: 11px;
+        margin-top: 10px;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+      }
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      @media print {
+        :root {
+          background: #fff;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        .toolbar {
+          display: none;
+        }
+        main {
+          width: auto;
+          margin: 0;
+        }
+        .page {
+          padding: 0;
+          min-height: 0;
+        }
+        .page + .page {
+          break-before: page;
+          margin-top: 0;
+        }
+        .sidebar {
+          break-inside: avoid;
+        }
+        article,
+        .skill,
+        .compact-project,
+        .education {
+          break-inside: avoid;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+      }
+      @media screen and (max-width: 650px) {
+        .page {
+          padding: 25px 20px;
+          min-height: 0;
+        }
+        .resume-header {
+          grid-template-columns: minmax(0, 1fr) 90px;
+          gap: 15px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        .portrait {
+          width: 90px;
+          height: 112px;
+        }
+        .headline {
+          font-size: 14px;
+        }
+        .contact-lines {
+          grid-column: 1 / -1;
+          font-size: 14px;
+        }
+        .columns {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+        .sidebar {
+          order: 2;
+          padding: 22px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        h3 {
+          font-size: 17px;
+        }
+        p,
+        li,
+        .role,
+        .degree,
+        .date,
+        .project-label,
+        .cert-list li,
+        .education .degree,
+        .compact-project h3,
+        .planning h3 {
+          font-size: 15px;
+          line-height: 1.5;
+        }
+        .location,
+        .cert-link {
+          font-size: 14px;
+        }
+        .continuation {
+          display: block;
+          font-size: 13px;
+          line-height: 1.6;
+        }
+        .continuation strong {
+          display: block;
+          font-size: 14px;
+        }
+        .experience article + article {
+          margin-top: 25px;
+        }
+        .cert-list li {
+          margin-bottom: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="toolbar" aria-label="Resume actions">
+      <a href="/">Back to portfolio</a>
+      <a href="/Benjamin-Rebong-Resume.pdf" download>Download PDF</a>
+      <button type="button" onclick="window.print()">Print / save PDF</button>
+    </nav>
+    <main>
+      <div class="page">
+        <header class="resume-header">
+          <div>
+            <h1>BENJAMIN JOSHUA N. REBONG</h1>
+            <p class="headline">
+              Quality Specialist · Data Annotator · AI Developer
+            </p>
+            <p class="degree">Bachelor of Science in Computer Science</p>
+            <p class="location">Cainta, Rizal, Philippines</p>
+            <div class="contact-lines">
+              <p>
+                <a href="tel:+639387256169">(+63) 938 725 6169</a> ·
+                <a href="mailto:gohanrebong2512@gmail.com"
+                  >gohanrebong2512@gmail.com</a
+                >
+              </p>
+              <p>
+                <a href="https://www.linkedin.com/in/benjamin-rebong-15a5b12a2/"
+                  >linkedin.com/in/benjamin-rebong-15a5b12a2</a
+                >
+              </p>
+              <p>
+                <a href="https://benjamin-rebong-portfolio.vercel.app"
+                  >benjamin-rebong-portfolio.vercel.app</a
+                >
+              </p>
+              <p>
+                <a href="https://github.com/GnoberScript"
+                  >github.com/GnoberScript</a
+                >
+                ·
+                <a href="https://www.credly.com/users/benjamin-rebong"
+                  >credly.com/users/benjamin-rebong</a
+                >
+              </p>
+            </div>
+          </div>
+          <img
+            class="portrait"
+            src="/resume-portrait.jpg"
+            width="145"
+            height="158"
+            alt="Benjamin Joshua N. Rebong"
+          />
+        </header>
+
+        <section class="summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Summary</h2>
+          <p>
+            Quality Specialist and AI Developer at HCLTech on the NVIDIA
+            account, supporting robotics data collection and autonomous vehicle
+            training. Developed Gear Manager in Python to remotely inspect more
+            than 60 Ubuntu office laptops for duplicate and potentially
+            fraudulent collection files. Background in software engineering,
+            quality assurance, and team guidance.
+          </p>
+        </section>
+
+        <div class="columns">
+          <aside class="sidebar" aria-label="Skills">
+            <section aria-labelledby="skills-heading">
+              <h2 id="skills-heading">Skills</h2>
+              <div class="skill">
+                <strong>Quality assurance</strong>
+                <p>
+                  Quality scoring, audit tracking, task comparison, data
+                  checking, duplicate detection, team guidance
+                </p>
+              </div>
+              <div class="skill">
+                <strong>Robotics &amp; AV data</strong>
+                <p>
+                  Motion trackers and grippers, collection-file inspection,
+                  autonomous vehicle training support
+                </p>
+              </div>
+              <div class="skill">
+                <strong>Current tools</strong>
+                <p>
+                  Python, Node.js, Ubuntu/Linux, Google Sheets, Google Apps
+                  Script, Codex, Gemini
+                </p>
+              </div>
+              <div class="skill">
+                <strong>Front-end</strong>
+                <p>
+                  React, Next.js, JavaScript, TypeScript, HTML, CSS, Tailwind
+                  CSS
+                </p>
+              </div>
+              <div class="skill">
+                <strong>Back-end &amp; databases</strong>
+                <p>Node.js, Express, MongoDB, MySQL</p>
+              </div>
+              <div class="skill">
+                <strong>Development tools</strong>
+                <p>Figma, Postman, GitHub</p>
+              </div>
+              <div class="skill">
+                <strong>Hardware &amp; IT</strong>
+                <p>
+                  PC assembly and maintenance, hardware troubleshooting, OS
+                  installation and configuration, network setup and support,
+                  peripheral and device management
+                </p>
+              </div>
+              <div class="skill">
+                <strong>Soft skills</strong>
+                <p>
+                  Leadership, collaboration, problem-solving, communication,
+                  adaptability, time management
+                </p>
+              </div>
+            </section>
+          </aside>
+
+          <div class="right-column">
+            <section class="experience" aria-labelledby="work-heading">
+              <h2 id="work-heading">Work experience</h2>
+              <article>
+                <h3>HCLTech</h3>
+                <p class="role">
+                  Data Annotator / Quality Specialist / AI Developer
+                </p>
+                <p class="date">
+                  <time datetime="2026-03-11">March 11, 2026</time> – Present
+                </p>
+                <p class="project-label">Assignment: NVIDIA account</p>
+                <ul>
+                  <li>
+                    <strong>Gear Manager:</strong> Developed a Python tool to
+                    remotely access more than 60 Ubuntu office laptops and
+                    inspect robotics collection files for duplicates and
+                    potential fraud.
+                  </li>
+                  <li>
+                    <strong>Quality management:</strong> Manage individual
+                    quality scores and guide team members on task requirements
+                    and expected quality standards.
+                  </li>
+                  <li>
+                    <strong>Robotics data:</strong> Record data for later robot
+                    training on Long Horizon and UMI projects using motion
+                    trackers and grippers.
+                  </li>
+                  <li>
+                    <strong>Alpamayo:</strong> Support autonomous vehicle
+                    training involving traffic laws, road etiquette, and driving
+                    behavior; guide the team in applying requirements and
+                    assessing quality.
+                  </li>
+                  <li>
+                    <strong>AM/PM audits:</strong> Compare task names and
+                    versions, map shift task numbers, remove duplicate counts,
+                    and exclude “Exceeded” entries. Preserve feedback notes and
+                    highlight results in spreadsheets.
+                  </li>
+                </ul>
+              </article>
+              <article>
+                <h3>Asian Business Solutions Inc.</h3>
+                <p class="role">
+                  Quality Assurance / Frontend Developer – Freelance (Project
+                  Based)
+                </p>
+                <p class="date">January 2025 – August 2025</p>
+                <p class="project-label">
+                  Project: Integrated Brokerage System
+                </p>
+                <ul>
+                  <li>
+                    Designed and developed responsive, user-friendly webpages
+                    supporting insurance brokerage operations.
+                  </li>
+                  <li>
+                    Collaborated with cross-functional teams on UI/UX,
+                    navigation, and client engagement.
+                  </li>
+                </ul>
+              </article>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div class="page">
+        <div class="continuation">
+          <strong>BENJAMIN JOSHUA N. REBONG</strong
+          ><span>Work experience · Certifications</span>
+        </div>
+        <div class="columns">
+          <aside class="sidebar" aria-label="Education and certifications">
+            <section class="education" aria-labelledby="education-heading">
+              <h2 id="education-heading">Education</h2>
+              <p class="school">AMA Computer College — Pasig</p>
+              <p class="degree">Bachelor of Science in Computer Science</p>
+              <p class="date">August 2021 – October 14, 2025</p>
+              <ul>
+                <li>Overall GWA: 2.01</li>
+                <li>Thesis: Created AMA Pasig’s Official Website</li>
+              </ul>
+            </section>
+            <section aria-labelledby="cert-heading">
+              <h2 id="cert-heading">Certifications</h2>
+              <ul class="cert-list">
+                <li>CCNA: Switching, Routing, and Wireless Essentials</li>
+                <li>Introduction to Cybersecurity</li>
+                <li>C++ Essentials 1</li>
+                <li>AWS Educate Introduction to Cloud 101</li>
+                <li>AWS Educate Getting Started with Cloud Ops</li>
+                <li>AWS Educate Getting Started with Storage</li>
+                <li>AWS Educate Getting Started with Compute</li>
+                <li>AWS Educate Getting Started with Networking</li>
+                <li>AWS Educate Getting Started with Security</li>
+                <li>AWS Educate Getting Started with Serverless</li>
+                <li>AWS Educate Getting Started with Databases</li>
+                <li>AWS Cloud Quest: Cloud Practitioner</li>
+                <li>AWS Educate Introduction to Generative AI</li>
+                <li>AWS Educate Machine Learning Foundations</li>
+                <li>AWS Educate Machine Learning - DeepRacer</li>
+                <li>AWS Knowledge: Cloud Essentials</li>
+              </ul>
+              <p class="cert-link">
+                <a href="https://www.credly.com/users/benjamin-rebong"
+                  >credly.com/users/benjamin-rebong</a
+                >
+              </p>
+            </section>
+          </aside>
+
+          <div class="right-column">
+            <section class="experience" aria-labelledby="previous-heading">
+              <h2 id="previous-heading">Work experience, continued</h2>
+              <article>
+                <h3>GlobalTek Inc.</h3>
+                <p class="role">Software Engineer – Internship, Lead</p>
+                <p class="date">September 2024 – January 2025</p>
+                <p class="project-label">
+                  Projects: Company website &amp; Talent Acquisition System
+                </p>
+                <p>
+                  Developed the company website and talent acquisition system
+                  through full stack development. Led interns on the project.
+                </p>
+              </article>
+              <article>
+                <h3>Brand Asia Awards</h3>
+                <p class="role">Web Developer</p>
+                <p class="date">April 2022 – February 2024</p>
+                <p>
+                  Developed a static frontend website for people seeking
+                  information about the award-giving company.
+                </p>
+              </article>
+              <article>
+                <h3>Pineapple Staffing</h3>
+                <p class="role">Web Developer</p>
+                <p class="date">October 2021 – April 2022</p>
+                <p class="project-label">Project: Little Law, P.A. website</p>
+                <p>
+                  Developed a law agency website where visitors could find
+                  information and book appointments with a lawyer.
+                </p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

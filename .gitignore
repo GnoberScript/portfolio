@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Original resume attachment; published resume versions live in public/.
+/CV_Benjamin_Rebong_Updated.pdf
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
